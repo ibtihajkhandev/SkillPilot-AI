@@ -1,25 +1,16 @@
-# ✈️ SkillPilot — AI Career Navigator
+✈️ SkillPilot — AI Career Navigator
 
-A **multi-agent AI system** that analyzes your resume, identifies skill gaps against a target career role, and generates a personalized career transition roadmap — all powered by Google Gemini.
+A multi-agent AI system that analyzes your resume, identifies skill gaps against a target career role, and generates a personalized career transition roadmap — all powered by Google Gemini.
+Built with Streamlit, Google Gemini API, and Pydantic for structured AI outputs.
+🎯 What It Does
 
-Built with **Streamlit**, **Google Gemini API**, and **Pydantic** for structured AI outputs.
+Upload your PDF resume and specify your target career goal. SkillPilot orchestrates four specialized AI agents in sequence to produce a comprehensive career transition report:
+Resume Parsing → Extracts structured profile data from your PDF
+Skill Gap Analysis → Compares your skills against the target role requirements
+Roadmap Generation → Creates a step-by-step learning path with portfolio projects
+Executive Synthesis → Produces an actionable summary with immediate next steps
+🏗️ Architecture
 
----
-
-## 🎯 What It Does
-
-Upload your PDF resume and specify your target career goal. SkillPilot orchestrates **four specialized AI agents** in sequence to produce a comprehensive career transition report:
-
-1. **Resume Parsing** → Extracts structured profile data from your PDF
-2. **Skill Gap Analysis** → Compares your skills against the target role requirements
-3. **Roadmap Generation** → Creates a step-by-step learning path with portfolio projects
-4. **Executive Synthesis** → Produces an actionable summary with immediate next steps
-
----
-
-## 🏗️ Architecture
-
-```
 ┌─────────────────────────────────────────────────────┐
 │                   Streamlit UI (app.py)              │
 │         User Input → Orchestration → Report Display  │
@@ -43,22 +34,12 @@ Upload your PDF resume and specify your target career goal. SkillPilot orchestra
     │  │  (Executive Brief)│    │ (Roadmap + Projects)│  │
     │  └──────────────────┘    └───────────────────┘   │
     └──────────────────────────────────────────────────┘
-```
 
-### Agent Details
+Agent Details
 
-| Agent | File | Role | AI Model |
-|-------|------|------|----------|
-| **ResumeAgent** | `agents/resume_agent.py` | Extracts structured profile from PDF resumes via Gemini | Gemini 2.5 Flash |
-| **SkillAnalysisAgent** | `agents/skill_agent.py` | Performs skill gap analysis against the target role | Gemini 2.5 Flash |
-| **CareerPlanningAgent** | `agents/career_agent.py` | Generates learning milestones and portfolio projects | Gemini 2.5 Flash |
-| **FinalReportAgent** | `agents/report_agent.py` | Synthesizes an executive career transition report | Gemini 2.5 Flash |
+AgentFileRoleAI ModelResumeAgentagents/resume_agent.pyExtracts structured profile from PDF resumes via GeminiGemini 2.5 FlashSkillAnalysisAgentagents/skill_agent.pyPerforms skill gap analysis against the target roleGemini 2.5 FlashCareerPlanningAgentagents/career_agent.pyGenerates learning milestones and portfolio projectsGemini 2.5 FlashFinalReportAgentagents/report_agent.pySynthesizes an executive career transition reportGemini 2.5 Flash
+📁 Project Structure
 
----
-
-## 📁 Project Structure
-
-```
 capstone_project/
 ├── app.py                    # Main Streamlit application & orchestrator
 ├── requirements.txt          # Python dependencies
@@ -87,98 +68,71 @@ capstone_project/
 │
 └── mcp/                      # MCP integration (extensibility layer)
     └── __init__.py
-```
 
----
+🚀 Getting Started
 
-## 🚀 Getting Started
+Prerequisites
 
-### Prerequisites
+Python 3.10+
+A Google Gemini API key (Get one from Google AI Studio)
+Installation
 
-- **Python 3.10+**
-- A **Google Gemini API key** ([Get one from Google AI Studio](https://aistudio.google.com/apikey))
+Clone the repository
+git clone <repository-url>cd capstone_project
 
-### Installation
+Create a virtual environment
+python -m venv venv# Windows
+venv\Scripts\activate# macOS / Linuxsource venv/bin/activate
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd capstone_project
-   ```
+Install dependencies
+pip install -r requirements.txt
 
-2. **Create a virtual environment**
-   ```bash
-   python -m venv venv
+Configure environment variables
+cp .env.example .env
 
-   # Windows
-   venv\Scripts\activate
+Open .env and set your Google Gemini API key:
+GOOGLE_API_KEY="your-api-key-here"
 
-   # macOS / Linux
-   source venv/bin/activate
-   ```
+Running the App
 
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Configure environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-   Open `.env` and set your Google Gemini API key:
-   ```env
-   GOOGLE_API_KEY="your-api-key-here"
-   ```
-
-### Running the App
-
-```bash
 streamlit run app.py
-```
 
-The app will open at **http://localhost:8501**.
+The app will open at http://localhost:8501.
+🖥️ Usage
 
----
-
-## 🖥️ Usage
-
-1. Enter your **Target Career Goal** (e.g., "Senior Machine Learning Engineer")
-2. Set your **Years of Experience**
-3. Upload your **Resume** as a PDF (max 5 MB)
-4. Click **🚀 Analyze & Generate Roadmap**
-
+Enter your Target Career Goal (e.g., "Senior Machine Learning Engineer")
+Set your Years of Experience
+Upload your Resume as a PDF (max 5 MB)
+Click 🚀 Analyze & Generate Roadmap
 The system will sequentially run all four agents and display:
+Candidate Profile — parsed name, email, summary, and experience
+Executive Synthesis — high-level transition assessment with immediate action steps
+Skill Gap Analysis — compatibility score, matching skills, and missing skills
+Career Roadmap — timed learning milestones and recommended portfolio projects
+🔒 Security Features
 
-- **Candidate Profile** — parsed name, email, summary, and experience
-- **Executive Synthesis** — high-level transition assessment with immediate action steps
-- **Skill Gap Analysis** — compatibility score, matching skills, and missing skills
-- **Career Roadmap** — timed learning milestones and recommended portfolio projects
+FeatureDescriptionFile ValidationEnforces PDF-only uploads with a 5 MB size limitInput SanitizationEscapes HTML/XSS in user-supplied text inputsPrompt Injection DetectionRegex-based scanning for common injection patterns (e.g., "ignore previous instructions")
+🛠️ Tech Stack
 
----
+TechnologyPurposeStreamlitWeb UI frameworkGoogle Gemini APILLM backbone (Gemini 2.5 Flash)PydanticStructured output schemas for GeminiPyPDFPDF text extractionpython-dotenvEnvironment variable management
+📄 License
 
-## 🔒 Security Features
-
-| Feature | Description |
-|---------|-------------|
-| **File Validation** | Enforces PDF-only uploads with a 5 MB size limit |
-| **Input Sanitization** | Escapes HTML/XSS in user-supplied text inputs |
-| **Prompt Injection Detection** | Regex-based scanning for common injection patterns (e.g., "ignore previous instructions") |
+This project was developed as a capstone project for the Gen AI 5-Day Intensive Vibe Coding Course. See LICENSE for details if applicable.
 
 ---
 
-## 🛠️ Tech Stack
+## 👤 Author & Connect
 
-| Technology | Purpose |
-|------------|---------|
-| [Streamlit](https://streamlit.io/) | Web UI framework |
-| [Google Gemini API](https://ai.google.dev/) | LLM backbone (Gemini 2.5 Flash) |
-| [Pydantic](https://docs.pydantic.dev/) | Structured output schemas for Gemini |
-| [PyPDF](https://pypdf.readthedocs.io/) | PDF text extraction |
-| [python-dotenv](https://pypi.org/project/python-dotenv/) | Environment variable management |
+Developed with 💻 by **Ibtihaj Ahmed Khan**
+*Aspiring AI Developer & Machine Learning Enthusiast*
+
+
+Let's collaborate and build the future of AI together! Connect with me on my professional profiles:
+
+* **🐙 GitHub:** [@ibtihajkhandev](https://github.com/ibtihajkhandev)
+* **📊 Kaggle:** [@ibtihajahmedkhan](https://www.kaggle.com/ibtihajahmedkhan)
+* **🤗 Hugging Face:** [@Ibtihajkhan20](https://huggingface.co/Ibtihajkhan20)
+* **💼 LinkedIn:** [Ibtihaj Ahmed Khan](https://www.linkedin.com/in/ibtihaj-ahmed-khan)
+* **📧 Professional Email:** [ibtihaj.khan.dev@gmail.com](mailto:ibtihaj.khan.dev@gmail.com)
 
 ---
-
-## 📄 License
-
-This project was developed as a capstone project. See `LICENSE` for details if applicable.
