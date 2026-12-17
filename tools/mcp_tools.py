@@ -37,7 +37,7 @@ def resume_parser(pdf_file) -> dict:
         genai.configure(api_key=api_key)
         
         # Using the standard direct string model path
-        model = genai.GenerativeModel("gemini-2.5-flash")
+        model = genai.GenerativeModel("gemini-3.5-flash-lite")
         
         prompt = f"""
         You are an expert resume parsing tool. Parse this resume text into a structured JSON object matching exactly this schema:
