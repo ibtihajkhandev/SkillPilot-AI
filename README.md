@@ -53,10 +53,10 @@ The system follows a **sequential agent pipeline**, where each agent's output fe
 
 | Agent | File | Role | Model |
 |-------|------|------|-------|
-| `ResumeAgent` | `agents/resume_agent.py` | Extracts structured profile from PDF resumes | Gemini 2.5 Flash |
-| `SkillAnalysisAgent` | `agents/skill_agent.py` | Performs skill gap analysis against the target role | Gemini 2.5 Flash |
-| `CareerPlanningAgent` | `agents/career_agent.py` | Generates learning milestones and portfolio projects | Gemini 2.5 Flash |
-| `FinalReportAgent` | `agents/report_agent.py` | Synthesizes an executive career transition report | Gemini 2.5 Flash |
+| `ResumeAgent` | `agents/resume_agent.py` | Extracts structured profile from PDF resumes | Gemini |
+| `SkillAnalysisAgent` | `agents/skill_agent.py` | Performs skill gap analysis against the target role | Gemini |
+| `CareerPlanningAgent` | `agents/career_agent.py` | Generates learning milestones and portfolio projects | Gemini |
+| `FinalReportAgent` | `agents/report_agent.py` | Synthesizes an executive career transition report | Gemini |
 
 ---
 
@@ -176,7 +176,7 @@ The system will run all four agents and display:
 | Technology | Purpose |
 |------------|---------|
 | **Streamlit** | Web UI framework |
-| **Google Gemini API** | LLM backbone (Gemini 2.5 Flash) |
+| **Google Gemini API** | LLM backbone (latest configurable Gemini model) |
 | **Pydantic** | Structured output schemas for Gemini |
 | **PyPDF** | PDF text extraction |
 | **python-dotenv** | Environment variable management |
